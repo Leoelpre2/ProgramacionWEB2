@@ -1,0 +1,11 @@
+<header class="header">
+  <h1>Catálogo</h1>
+  <p>Ejemplo Chill</p>
+</header>
+
+<section class="grid">
+  @for (p of productos; track p.id) {
+    <app-product-card [producto]="p"></app-product-card>
+  }
+</section>
+
