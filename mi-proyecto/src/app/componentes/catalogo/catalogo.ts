@@ -1,18 +1,18 @@
-import { Component } from '@angular/core';
-import { Producto } from '../../modelos/product.model';
-import { ProductCardComponent } from '../product-card/product-card';
+import { Component} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ProductsService } from '../../servicios/product.service';
+import { ProductCardComponent } from '../product-card/product-card';
+
 @Component({
   selector: 'app-catalogo',
   standalone: true,
   imports: [ProductCardComponent],
-  templateUrl: './catalogo.html',
-  styleUrl: './catalogo.css',
+  templateUrl: './catalogo.component.html',
+  styleUrls: ['./catalogo.component.css'],
 })
 export class Catalogo {
-  productos: Producto[] = [];
-
+  // Signal con el arreglo de productos (valor inicial: [])
   constructor(private productsService: ProductsService) {
-    this.productos = this.productsService.getAll();
-  }
+    const products = toSignal(this.productsService.getAll(), { initialValue: [] });
+  } 
 }
