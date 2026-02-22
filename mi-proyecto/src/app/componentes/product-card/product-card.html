@@ -1,5 +1,5 @@
 <article class="card">
-  <img class="img" [src]="producto.imagenUrl" [alt]="producto.nombre" />
+  <img class="img" [src]="producto.imagen" [alt]="producto.nombre" />
 
   <div class="body">
     <div class="top">
@@ -10,11 +10,11 @@
     <p class="meta">{{ producto.categoria }}</p>
     <p class="desc">{{ producto.descripcion }}</p>
 
-    <p class="stock" [class.out]="!producto.enStock">
-      @if (producto.enStock) { En stock } @else { Agotado }
+    <p class="stock" [class.out]="!producto.stock">
+      @if (producto.stock) { En stock } @else { Agotado }
     </p>
 
-    <button class="btn" [disabled]="!producto.enStock">
+    <button class="btn" [disabled]="!producto.stock">
       Agregar
     </button>
   </div>

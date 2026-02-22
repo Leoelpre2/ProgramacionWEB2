@@ -1,27 +1,18 @@
 import { Injectable } from '@angular/core';
 import { Producto } from '../modelos/product.model';
+import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
-  private readonly products: Producto[] = [
-    {
-      id: 1,
-      nombre: 'Audífonos Bluetooth',
-      precio: 599,
-      imagenUrl: 'https://picsum.photos/seed/headphones/400/300',
-      categoria: 'Audio',
-      descripcion: 'Audífonos inalámbricos para uso diario.',
-      enStock: true,
-    },
-  ];
-    http: any;
+    constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Producto[]> {
+    getAll(): Observable<Producto[]> {
+    // Pedimos el XML como texto plano
     return this.http.get('/assets/productos.xml', { responseType: 'text' }).pipe(
-      map((xmlText: string) => this.parseProductsXml(xmlText))
+      map((xmlText) => this.parseProductsXml(xmlText))
     );
   }
-   private parseProductsXml(xmlText: string): Producto[] {
+  private parseProductsXml(xmlText: string): Producto[] {
     const parser = new DOMParser();
     const doc = parser.parseFromString(xmlText, 'application/xml');
 
@@ -29,16 +20,16 @@ export class ProductsService {
       return [];
     }
 
-    const nodes = Array.from(doc.getElementsByTagName('product'));
+    const nodes = Array.from(doc.getElementsByTagName('producto'));
 
     return nodes.map((node) => ({
       id: this.getNumber(node, 'id'),
       nombre: this.getText(node, 'nombre'),
       precio: this.getNumber(node, 'precio'),
-      imagenUrl: this.getText(node, 'imagenUrl'),
+      imagen: this.getText(node, 'imagen'),
       categoria: this.getText(node, 'categoria'),
       descripcion: this.getText(node, 'descripcion'),
-      enStock: this.getBoolean(node, 'enStock'),
+      stock: this.getBoolean(node, 'stock'),
     }));
   }
     private getText(parent: Element, tag: string): string {

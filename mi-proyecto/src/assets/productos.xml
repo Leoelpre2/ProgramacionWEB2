@@ -1,0 +1,56 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+   <productos>
+        <producto>
+            <id>1</id>
+            <nombre>Reactor nuclear</nombre>
+            <precio>100000000</precio>
+            <imagen>assets/reactorNuclear.jpg</imagen>
+            <categoria>Cat1</categoria>
+            <descripcion>Reactor nuclear funcional al 100%</descripcion>
+            <stock>1</stock>   
+        </producto>
+
+        <producto>
+            <id>2</id>
+            <nombre>Nave espacial</nombre>
+            <precio>309999</precio>
+            <imagen>assets/navechill.jpg</imagen>
+            <categoria>Espacial</categoria>
+            <descripcion>Nave espacial conseguida de algun lugar
+            muy muy lejano</descripcion>
+            <stock>1</stock>
+        </producto>
+
+        <producto>
+            <id>3</id>
+            <nombre>Silla del gaby</nombre>
+            <precio>150</precio>
+            <imagen>assets/Gabyxd.jpg</imagen>
+            <categoria>Especial</categoria>
+            <descripcion>Silla de ruedas usada por Gaby. Tiene un olr
+            peculiar</descripcion>
+            <stock>1</stock>
+        </producto>
+
+        <producto>
+            <id>4</id>
+            <nombre>Un Gojo</nombre>
+            <precio>704150</precio>
+            <imagen>assets/gojo.png</imagen>
+            <categoria>Categoria Especial</categoria>
+            <descripcion>Dicen que es el mas fuerte de esta
+            epoca</descripcion>
+            <stock>0</stock>
+        </producto>
+
+        <producto>
+         <id>5</id>
+          <nombre>Media Luna</nombre>
+           <precio>3006767</precio>
+           <imagen>assets/CMOON.jpg</imagen>
+           <categoria>Cosas raras</categoria>
+           <descripcion>Dicen que es el paso previo al cielo...</descripcion>
+          <stock>0</stock>
+        </producto>
+    </productos>
+    

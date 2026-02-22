@@ -4,7 +4,7 @@
 </header>
 
 <section class="grid">
-  @for (p of productos; track p.id) {
+  @for (p of productos(); track p.id) {
     <app-product-card [producto]="p"></app-product-card>
   }
 </section>
