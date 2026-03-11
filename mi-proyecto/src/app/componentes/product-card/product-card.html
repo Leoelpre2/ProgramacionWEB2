@@ -14,9 +14,10 @@
       @if (producto.stock) { En stock } @else { Agotado }
     </p>
 
-    <button class="btn" [disabled]="!producto.stock">
-      Agregar
+    <button class="btn" [disabled]="!producto.stock" (click)="onAdd()">
+      Agregar al carrito
     </button>
+
   </div>
 </article>
 
