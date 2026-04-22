@@ -1,13 +1,13 @@
-import { Component, inject, signal, computed} from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, signal, computed} from '@angular/core';
 import { ProductsService } from '../../servicios/product.service';
 import { ProductCardComponent } from '../product-card/product-card';
 import { Producto } from '../../modelos/product.model';
 import { CarritoService } from '../../servicios/carrito.service';
+import { CarritoComponent } from '../carrito/carrito';
 @Component({
   selector: 'app-catalogo',
   standalone: true,
-  imports: [ProductCardComponent, CarritoService],
+  imports: [ProductCardComponent, CarritoComponent],
   templateUrl: './catalogo.html',
   styleUrls: ['./catalogo.css'],
 })

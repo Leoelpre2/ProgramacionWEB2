@@ -8,7 +8,7 @@
 } @else {
   <section class="grid">
     @for (p of products(); track p.id) {
-      <app-product-card [product]="p" (add)="agregar($event)"></app-product-card>
+      <app-product-card [producto]="p" (add)="agregar($event)"></app-product-card>
     }
   </section>
 }

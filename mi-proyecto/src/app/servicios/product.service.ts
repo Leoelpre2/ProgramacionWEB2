@@ -1,18 +1,17 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Producto } from '../modelos/product.model';
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
-    constructor(private http: HttpClient) {}
 
-    getAll(): Observable<Producto[]> {
-    // Pedimos el XML como texto plano
-    return this.http.get('/assets/productos.xml', { responseType: 'text' }).pipe(
-      map((xmlText) => this.parseProductsXml(xmlText))
-    );
+   private http = inject(HttpClient);
+   private apiUrl = 'http://localhost:3000/api/productos';
+    getAll(): Observable<Producto[]> { 
+    return this.http.get<Producto[]>(this.apiUrl);
+  
   }
-  private parseProductsXml(xmlText: string): Producto[] {
+  /*private parseProductsXml(xmlText: string): Producto[] {
     const parser = new DOMParser();
     const doc = parser.parseFromString(xmlText, 'application/xml');
 
@@ -45,7 +44,7 @@ export class ProductsService {
   private getBoolean(parent: Element, tag: string): boolean {
     const value = this.getText(parent, tag).toLowerCase();
     return value === 'true' || value === '1' || value === 'yes';
-  }
+  }*/
 
 
 }

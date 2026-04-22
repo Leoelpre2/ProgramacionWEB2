@@ -9,6 +9,7 @@ export class CarritoService{
     //Exponer como readonly.
 
     productos = this.productosSignal.asReadonly();
+  carrito: any;
     agregar(producto: Producto){
         this.productosSignal.update(lista=>[...lista, producto]);
     }
